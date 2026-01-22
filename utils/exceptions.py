@@ -1,0 +1,2 @@
+class IncorrectDotEnvFile(Exception):
+    pass
