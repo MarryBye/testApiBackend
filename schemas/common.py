@@ -1,20 +1,30 @@
+from datetime import date
+
 from pydantic import BaseModel, Field
 
+from enums.common import Gender
 
-class BaseUserSchema(BaseModel):
+class AuthUserSchema(BaseModel):
     login: str = Field(..., alias="login")
     password: str = Field(..., alias="password")
-    email: str = Field(..., alias="email")
+
+class BaseUserSchema(BaseModel):
+    username: str = Field(..., alias="username")
+
     first_name: str = Field(..., alias="first_name")
     last_name: str = Field(..., alias="last_name")
-    age: int = Field(..., alias="age")
-    gender: str = Field(..., alias="gender")
+    date_of_birth: date = Field(..., alias="date_of_birth")
+    gender: Gender = Field(..., alias="gender")
+
+    phone: str = Field(..., alias="phone")
 
 class UserSchema(BaseUserSchema):
     id: int = Field(..., alias="id")
+    created_at: date = Field(..., alias="created_at")
+    changed_at: date = Field(..., alias="changed_at")
 
 class CreateUserSchema(BaseUserSchema):
     pass
 
-class UpdateUserSchema(BaseModel):
-    age: int = Field(..., alias="age")
+class UpdateUserSchema(BaseUserSchema):
+    pass

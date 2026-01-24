@@ -1,85 +1,65 @@
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, insert, update, delete, func
-from schemas.common import UserSchema, CreateUserSchema, UpdateUserSchema
+from repositories.users import UsersRepository
+from schemas.common import CreateUserSchema, UpdateUserSchema, AuthUserSchema
 
-import database.entities as models
 
 class UsersService:
     @staticmethod
-    async def test(session: AsyncSession):
-        data = await session.execute(
-            select(
-                func.test_sql_func()
-            )
-        )
-        return data.scalars().first()
+    async def authenticate(session: AsyncSession, data: AuthUserSchema):
+        result = None
+        try:
+            result = await UsersRepository.authenticate(session, data)
+        except Exception as e:
+            print(e)
+        finally:
+            return result
 
     @staticmethod
-    async def all(session: AsyncSession):
-        data = await session.execute(
-            select(
-                models.User
-            )
-        )
-        return data.scalars().all()
+    async def get_all(session: AsyncSession):
+        result = None
+        try:
+            result = await UsersRepository.get_users(session)
+        except Exception as e:
+            print(e)
+        finally:
+            return result
 
     @staticmethod
-    async def get(session: AsyncSession, user_id: int):
-        data = await session.execute(
-            select(
-                models.User
-            ).where(
-                models.User.id == user_id
-            )
-        )
-        return data.scalars().first()
+    async def get_one(session: AsyncSession, user_id: int):
+        result = None
+        try:
+            result = await UsersRepository.get_user(session, user_id)
+        except Exception as e:
+            print(e)
+        finally:
+            return result
 
     @staticmethod
-    async def create(session: AsyncSession, schema: CreateUserSchema):
-        data = await session.execute(
-            insert(
-                models.User
-            ).returning(
-                models.User
-            ).values(
-                login=schema.login,
-                email=schema.email,
-                password=schema.password,
-                first_name=schema.first_name,
-                last_name=schema.last_name,
-                age=schema.age,
-                gender=schema.gender
-            )
-        )
-        await session.commit()
-        return data.scalars().first()
+    async def create(session: AsyncSession, data: CreateUserSchema):
+        result = None
+        try:
+            result = await UsersRepository.create_user(session, data)
+        except Exception as e:
+            print(e)
+        finally:
+            return result
 
     @staticmethod
-    async def update(session: AsyncSession, user_id: int, schema: UpdateUserSchema):
-        data = await session.execute(
-            update(
-                models.User
-            ).returning(
-                models.User
-            ).where(
-                models.User.id == user_id
-            ).values(
-                age=schema.age
-            )
-        )
-        await session.commit()
-        return data.scalars().first()
+    async def update(session: AsyncSession, user_id: int, data: UpdateUserSchema):
+        result = None
+        try:
+            result = await UsersRepository.update_user(session, user_id, data)
+        except Exception as e:
+            print(e)
+        finally:
+            return result
 
     @staticmethod
     async def delete(session: AsyncSession, user_id: int):
-        data = await session.execute(
-            delete(
-                models.User
-            ).returning(
-                models.User
-            ).where(
-                models.User.id == user_id
-            )
-        )
-        await session.commit()
-        return data.scalars().first()
+        result = None
+        try:
+            result = await UsersRepository.delete_user(session, user_id)
+        except Exception as e:
+            print(e)
+        finally:
+            return result

@@ -1,1 +1,1 @@
-from database.entities.user import User
+from database.entities.user import Users, UsersView

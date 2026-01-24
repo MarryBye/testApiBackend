@@ -12,9 +12,3 @@ ENGINE = create_async_engine(
 )
 
 session_factory = async_sessionmaker(ENGINE, expire_on_commit=False, class_=AsyncSession)
-
-async def init_db() -> None:
-    async with ENGINE.connect() as conn:
-        await conn.run_sync(Base.metadata.drop_all)
-        await conn.run_sync(Base.metadata.create_all)
-        await conn.commit()
